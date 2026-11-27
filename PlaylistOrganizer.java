@@ -11,6 +11,7 @@ public class PlaylistOrganizer {
         ArrayList<String> songs;
         try {
             songs = loadSongs();
+            songs.sort(String.CASE_INSENSITIVE_ORDER);
         } catch (IOException e) {
             System.out.println("Could not open songs.csv. Run it from the project folder.");
             return;
