@@ -1,21 +1,6 @@
-# Spotify Playlist Organizer
+This is a Java terminal app that reads song titles and artists from a local CSV file.
 
-## Project Goal
-A Java command-line tool that connects to the Spotify API to help users analyze, sort, and clean up cluttered playlists.
+Instructions:
+Starting in the project folder, run "javac PlaylistOrganizer.java" then "java PlaylistOrganizer". Choose option "1" in  order to display the songs from the playlist or "2" to exit. 
 
-## MVP Scope (Minimum Viable Product)
-- Authenticate securely with the Spotify Web API.
-- Fetch user profile data and top tracks.
-- Parse JSON track responses into Java objects.
-- Display sorted track and artist data directly in the terminal.
-
-## Future Plans & Schedule
-- Add custom sorting filters (by genre, popularity, or audio features).
-- Build a feature to automatically export sorted tracks into a new playlist.
-
-## Tech Stack
-- **Language:** Java
-- **API:** Spotify Web API
-- **HTTP Client:** Java `HttpClient`
-- **Data Parser:** Gson / Jackson# SpotifyJavaOrganizer
-
+The songs will currently appear in the same order as the textfile "songs.csv". The next step will be to alphabetize themby title.
