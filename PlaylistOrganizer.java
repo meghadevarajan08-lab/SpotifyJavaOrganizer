@@ -3,6 +3,7 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.util.Locale;
 
 
 
@@ -22,6 +23,7 @@ public class PlaylistOrganizer {
             System.out.println("\nSpotify Playlist Organizer");
             System.out.println("1. Display songs");
             System.out.println("2. Exit");
+            System.out.println("3. Search by title");
             System.out.print("Choose an option: ");
 
             if (!scan.hasNextLine()) {
@@ -38,8 +40,13 @@ public class PlaylistOrganizer {
             } else if (choice.equals("2")) {
                 System.out.println("Goodbye");
                 break;
+            } else if (choice.equals("3")) {
+              if (!scan.hasNextLine()) {
+                  break;
+              }
+              searchSongs(songs, scan.nextLine());
             } else {
-                System.out.println("Please enter 1 or 2");
+                System.out.println("Please enter 1, 2, or 3");
             }
         }
         scan.close();
@@ -63,6 +70,25 @@ public class PlaylistOrganizer {
                 line = br.readLine();
             }
             return songs;
+        }
+    }
+    private static void searchSongs(ArrayList<String> songs, String input) {
+        String question = input.trim().toLowerCase(Locale.ROOT);
+        if (question.isEmpty()) {
+            System.out.println("Please enter a song title");
+            return;
+        }
+        boolean found = false;
+
+        for (String song : songs) {
+            String title = song.substring(0, song.indexOf(" - "));
+            if (title.toLowerCase(Locale.ROOT).contains(question)) {
+                System.out.println(song);
+                found = true;
+            }
+        }
+        if (!found) {
+            System.out.println("No song was found.");
         }
     }
 }
