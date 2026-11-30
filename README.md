@@ -8,7 +8,7 @@ I wanted to create an easier way to find songs in long playlists without having 
 ## How it Works
 This program reads songs from songs.csv, stores them into an ArrayList, and then sorts them alphabetically by title. You are able to display this sorted list, search for part of the title, or add songs. The program saves these to songs.csv so these additoons will still be there when you restart.
 
-![Playlist organizer flowchart](docs/SystemDiagram.drawio.png)
+![Playlist organizer flowchart](systemDiagram.drawio.png)
 
 Originally, I planned to connect to the Spotify API, however I switched to using a local CSV because I wanted this program to run offline.
 
