@@ -1,5 +1,7 @@
 import java.io.BufferedReader;
 import java.io.FileReader;
+import java.io.BufferedWriter;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -24,6 +26,7 @@ public class PlaylistOrganizer {
             System.out.println("1. Display songs");
             System.out.println("2. Exit");
             System.out.println("3. Search by title");
+            System.out.println("4. Add a new song");
             System.out.print("Choose an option: ");
 
             if (!scan.hasNextLine()) {
@@ -45,8 +48,10 @@ public class PlaylistOrganizer {
                   break;
               }
               searchSongs(songs, scan.nextLine());
+            } else if (choice.equals("4")) {
+                addSong(songs, scan);
             } else {
-                System.out.println("Please enter 1, 2, or 3");
+                System.out.println("Please enter 1, 2, 3, or 4");
             }
         }
         scan.close();
@@ -55,10 +60,12 @@ public class PlaylistOrganizer {
         ArrayList<String> songs = new ArrayList<>();
 
         try (BufferedReader br = new BufferedReader(new FileReader("songs.csv"))) {
+            // Skip past the header so my initial column names aren't counted as songs
             br.readLine();
             String line = br.readLine();
 
             while (line != null) {
+                //Has blank artist field at the end so the validation will check them
                 String[] parts = line.split(",", -1);
                 if (parts.length == 2) {
                     String title = parts[0].trim();
@@ -81,6 +88,7 @@ public class PlaylistOrganizer {
         boolean found = false;
 
         for (String song : songs) {
+            // Only searching for title because each entry will also contain the artist name
             String title = song.substring(0, song.indexOf(" - "));
             if (title.toLowerCase(Locale.ROOT).contains(question)) {
                 System.out.println(song);
@@ -90,5 +98,39 @@ public class PlaylistOrganizer {
         if (!found) {
             System.out.println("No song was found.");
         }
+    }
+    private static void addSong(ArrayList<String> songs, Scanner scan) {
+        System.out.print("New Song Title: ");
+        if (!scan.hasNextLine()) {
+            return;
+        }
+        String title = scan.nextLine().trim();
+        System.out.print("Singer: ");
+        if (!scan.hasNextLine()) {
+            return;
+        }
+        String artist = scan.nextLine().trim();
+
+        if (title.isEmpty() || artist.isEmpty()) {
+            System.out.println("You must enter a song title and an artist name to proceed.");
+            return;
+        }
+        if (title.contains(",") || artist.contains(",") || title.contains(" - ")) {
+            System.out.println("Do not add any commas in both responses and ' - ' in the song title");
+            return;
+        }
+
+        try (BufferedWriter br = new BufferedWriter(new FileWriter("songs.csv", true))) {
+            // begins with new row each time in case of csv that ends without a newLine
+            br.newLine();
+            br.write(title + "," + artist);
+        } catch (IOException e) {
+            System.out.println("Unable to save title to songs.csv");
+            return;
+        }
+        // display list updates only after the song saves to the csv
+        songs.add(title + " - " + artist);
+        songs.sort(String.CASE_INSENSITIVE_ORDER);
+        System.out.println("Song was added: " + title + " - " + artist);
     }
 }
