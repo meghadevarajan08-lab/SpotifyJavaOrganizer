@@ -24,12 +24,13 @@ Originally, I planned to connect to the Spotify API, however I switched to using
 1. Install Git and a Java JDK if not already done. Run 'git --version' and 'javac -version' to confirm that both are available.
 2. Clone my repo and open the project folder:
 	bash commands - 
-	git clone https://github.com/meghadevarajan08-lab/SpotifyJavaOrganizer.git
-	cd SpotifyJavaOrganizer
+       "	git clone https://github.com/meghadevarajan08-lab/SpotifyJavaOrganizer.git "
+       "	cd SpotifyJavaOrganizer "
 3. Compile and run the program. The sample file 'songs.csv' has been provided.
 	bash commands -
-	javac PlaylistOrganizer.java
-	java PlaylistOrganizer
+       "	javac PlaylistOrganizer.java " 
+
+       "	java PlaylistOrganizer " 
 
 ## Menu Options
 | Option | Its Function |
