@@ -60,10 +60,12 @@ public class PlaylistOrganizer {
         ArrayList<String> songs = new ArrayList<>();
 
         try (BufferedReader br = new BufferedReader(new FileReader("songs.csv"))) {
+            // Skip past the header so my initial column names aren't counted as songs
             br.readLine();
             String line = br.readLine();
 
             while (line != null) {
+                //Has blank artist field at the end so the validation will check them
                 String[] parts = line.split(",", -1);
                 if (parts.length == 2) {
                     String title = parts[0].trim();
@@ -86,6 +88,7 @@ public class PlaylistOrganizer {
         boolean found = false;
 
         for (String song : songs) {
+            // Only searching for title because each entry will also contain the artist name
             String title = song.substring(0, song.indexOf(" - "));
             if (title.toLowerCase(Locale.ROOT).contains(question)) {
                 System.out.println(song);
@@ -118,12 +121,14 @@ public class PlaylistOrganizer {
         }
 
         try (BufferedWriter br = new BufferedWriter(new FileWriter("songs.csv", true))) {
+            // begins with new row each time in case of csv that ends without a newLine
             br.newLine();
             br.write(title + "," + artist);
         } catch (IOException e) {
             System.out.println("Unable to save title to songs.csv");
             return;
         }
+        // display list updates only after the song saves to the csv
         songs.add(title + " - " + artist);
         songs.sort(String.CASE_INSENSITIVE_ORDER);
         System.out.println("Song was added: " + title + " - " + artist);
